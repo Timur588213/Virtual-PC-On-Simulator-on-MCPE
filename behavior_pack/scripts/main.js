@@ -6,7 +6,7 @@ const TITLE = "§bPUSH Virtual PC §7— Windows 7 style";
 function desktop(player) {
   new ActionFormData()
     .title(TITLE)
-    .body("§fДобро пожаловать! Компьютер запущен.\\n\\n§7Выбери приложение:")
+    .body("§fДобро пожаловать! Компьютер запущен.\n\n§7Выбери приложение:")
     .button("🪟 Пуск")
     .button("🌐 Браузер")
     .button("📁 Проводник")
@@ -21,7 +21,7 @@ function desktop(player) {
 }
 
 function startMenu(player) {
-  new ActionFormData().title("Пуск").body("§fPUSH Virtual PC\\n§7Программы")
+  new ActionFormData().title("Пуск").body("§fPUSH Virtual PC\n§7Программы")
     .button("🌐 Браузер").button("📁 Проводник").button("📝 Блокнот")
     .button("🧮 Калькулятор").button("⚙ Система").button("↩ Рабочий стол")
     .show(player).then(r => {
@@ -37,12 +37,12 @@ function browser(player) {
       if (r.canceled) return;
       const key = String(r.formValues?.[0] ?? "home").trim().toLowerCase();
       const pages = {
-        home: "§bДомашняя страница\\n\\n§fДобро пожаловать в PUSH Browser!",
-        help: "§bСправка\\n\\n§fВведи home, about или games.",
-        about: "§bО программе\\n\\n§fPUSH Browser 1.0 — демонстрационный браузер.",
-        games: "§bИгры\\n\\n§fКаталог мини-игр появится позже."
+        home: "§bДомашняя страница\n\n§fДобро пожаловать в PUSH Browser!",
+        help: "§bСправка\n\n§fВведи home, about или games.",
+        about: "§bО программе\n\n§fPUSH Browser 1.0 — демонстрационный браузер.",
+        games: "§bИгры\n\n§fКаталог мини-игр появится позже."
       };
-      const body = pages[key] ?? ("§bПоиск\\n\\n§fЗапрос: §e" + key + "\\n§7Это демонстрационный поиск, не настоящий интернет.");
+      const body = pages[key] ?? ("§bПоиск\n\n§fЗапрос: §e" + key + "\n§7Это демонстрационный поиск, не настоящий интернет.");
       new ActionFormData().title("🌐 PUSH Browser").body(body)
         .button("↻ Домашняя").button("↩ Рабочий стол")
         .show(player).then(x => {
@@ -54,7 +54,7 @@ function browser(player) {
 
 function explorer(player) {
   new ActionFormData().title("📁 Проводник")
-    .body("§fЭтот компьютер\\n\\n§7📂 Документы\\n📂 Загрузки\\n📂 Изображения\\n💾 Локальный диск (C:)\\n\\n§8Это виртуальные папки. Файлы телефона недоступны.")
+    .body("§fЭтот компьютер\n\n§7📂 Документы\n📂 Загрузки\n📂 Изображения\n💾 Локальный диск (C:)\n\n§8Это виртуальные папки. Файлы телефона недоступны.")
     .button("Документы").button("Загрузки").button("Изображения")
     .button("Локальный диск (C:)").button("Рабочий стол")
     .show(player).then(r => {
@@ -70,7 +70,7 @@ function notepad(player) {
     .show(player).then(r => {
       if (r.canceled) return;
       const note = String(r.formValues?.[0] ?? "");
-      new ActionFormData().title("Блокнот").body("§fЗаметка:\\n§7" + (note || "(пусто)"))
+      new ActionFormData().title("Блокнот").body("§fЗаметка:\n§7" + (note || "(пусто)"))
         .button("Закрыть").button("Рабочий стол")
         .show(player).then(x => { if (x.selection === 1) desktop(player); }).catch(() => {});
     }).catch(() => {});
@@ -99,7 +99,7 @@ function calculator(player) {
 
 function systemInfo(player) {
   new ActionFormData().title("⚙ Сведения о системе")
-    .body("§bPUSH Virtual PC\\n§fВерсия: §71.0.0 prototype\\n§fПлатформа: §7Minecraft Bedrock\\n§fСтиль: §7Windows 7-inspired\\n\\n§8Это игровой симулятор, а не настоящая Windows.")
+    .body("§bPUSH Virtual PC\n§fВерсия: §71.0.0 prototype\n§fПлатформа: §7Minecraft Bedrock\n§fСтиль: §7Windows 7-inspired\n\n§8Это игровой симулятор, а не настоящая Windows.")
     .button("Рабочий стол").show(player).then(() => desktop(player)).catch(() => {});
 }
 
